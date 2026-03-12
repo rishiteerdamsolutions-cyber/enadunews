@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E Nadu News - Telugu News PWA
 
-## Getting Started
+A production-ready installable Progressive Web App (PWA) for Telugu news. Crowdsourced reporters submit news; Super Admin moderates before publishing.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Frontend/Backend**: Next.js 14 (App Router)
+- **Styling**: TailwindCSS
+- **Database**: MongoDB Atlas
+- **Auth**: NextAuth with Google OAuth
+- **Payments**: Cashfree
+- **Push**: Firebase Cloud Messaging
+- **Hosting**: Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone and install**
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure environment**
+   Copy `.env.example` to `.env.local` and fill in:
+   - `MONGODB_URI` - MongoDB connection string
+   - `NEXTAUTH_SECRET` - `openssl rand -base64 32`
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` - from Google Cloud Console
+   - `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_WEBHOOK_SECRET` - from Cashfree
+   - Firebase vars for push notifications
 
-## Learn More
+3. **Create Super Admin**
+   Sign in with Google once, then in MongoDB set:
+   ```js
+   db.users.updateOne(
+     { email: "your@email.com" },
+     { $set: { role: "superadmin" } }
+   )
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run**
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` - Public news feed
+- `/news/[id]` - Full article
+- `/become-reporter` - Reporter onboarding
+- `/admin/dashboard` - Reporter dashboard
+- `/superadmin` - Super Admin panel
+- `/verify/[reporterId]` - Reporter ID verification
 
-## Deploy on Vercel
+## Legal Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/privacy-policy`, `/terms-and-conditions`, `/cancellation-and-refund`, `/shipping-and-delivery`, `/contact`
